@@ -1,0 +1,5 @@
+input.conf:10: note: nas.home.arpa (192.168.10.50) has no reverse record: unboundtool fix adds one
+imported-hosts.conf:6: pi.home.arpa A: the same record is on line 9 of input.conf
+imported-hosts.conf:8: nas.home.arpa has a second address, 192.168.10.5, besides 192.168.10.50 on line 10 of input.conf: unbound gives out both
+Record types: 6 A, 4 PTR
+10 records (6 imported), 1 local-zone: 2 problems found, and 1 note

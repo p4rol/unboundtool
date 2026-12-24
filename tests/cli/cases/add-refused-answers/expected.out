@@ -1,0 +1,33 @@
+Host name (in home.arpa): my_nas
+  Not accepted: "my_nas" is not a host name: use letters, digits and "-" between the dots.
+Host name (in home.arpa): PI
+  Not accepted: PI.home.arpa is already in the file (line 8).
+Host name (in home.arpa): nas.example.
+  Not accepted: nas.example. is not in home.arpa.
+Host name (in home.arpa): nas
+IP address: 192.168.10
+  Not accepted: "192.168.10" is not an IPv4 address, such as 192.168.1.20.
+IP address: 127.0.0.1
+  Not accepted: 127.0.0.1 is not an address for a host.
+IP address: 192.168.10.3
+  Not accepted: pi-zero.home.arpa has it already (line 9).
+IP address: 192.168.10.52
+TTL in seconds (- for none: unbound then uses 3600) [10800]: soon
+  Not accepted: "soon" is not a TTL: give seconds, such as 3600, or - for none.
+TTL in seconds (- for none: unbound then uses 3600) [10800]: 300
+Also add the reverse record (local-data-ptr)? [Y/n]: maybe
+  Not accepted: answer y or n.
+Also add the reverse record (local-data-ptr)? [Y/n]: y
+
+It goes in local-zone home.arpa (line 6), after router.home.arpa (line 11):
+
+    12  local-data: "nas.home.arpa 300 A 192.168.10.52"
+    13  local-data-ptr: "192.168.10.52 300 nas.home.arpa"
+
+Add them to input.conf? [y/N]: y
+
+Added nas.home.arpa (192.168.10.52) and its reverse record to input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

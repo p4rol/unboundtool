@@ -1,0 +1,17 @@
+Host name (in home.arpa): old
+IP address: 192.168.10.9
+TTL in seconds (- for none: unbound then uses 3600) [10800]: 
+  192.168.10.9 already has a reverse record (line 4), naming old.home.arpa,
+  so none is added.
+
+It goes in local-zone home.arpa (line 2), after pi.home.arpa (line 3):
+
+     4  local-data: "old.home.arpa 10800 A 192.168.10.9"
+
+Add it to input.conf? [y/N]: y
+
+Added old.home.arpa (192.168.10.9) to input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

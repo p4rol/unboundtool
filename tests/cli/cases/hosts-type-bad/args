@@ -1,0 +1,1 @@
+hosts -t A,1x -f input.conf

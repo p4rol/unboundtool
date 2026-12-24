@@ -1,0 +1,14 @@
+3 hosts from input.hosts.
+Names without a dot go in home.arpa, with TTL 10800.
+
+imported-hosts.conf changes, to 3 hosts:
+  + 192.168.10.3     pi.home.arpa
+  + 192.168.10.20    newhost.home.arpa
+  - 192.168.10.2     pi.home.arpa
+  - 192.168.10.5     nas.home.arpa
+
+Replaced imported-hosts.conf: 3 hosts.
+The previous version is imported-hosts.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

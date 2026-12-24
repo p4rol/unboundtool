@@ -1,0 +1,23 @@
+Zones:
+
+    1  home.arpa                line 2, 1 record
+    2  lab.example              line 4, 2 records
+
+Zone, 1 to 2 or its name [2]: 
+Host name (in lab.example): c
+IP address: 10.1.0.3
+TTL in seconds (- for none: unbound then uses 3600) [300]: 
+Also add the reverse record (local-data-ptr)? [Y/n]: 
+
+It goes in local-zone lab.example (line 4), after b.lab.example (line 6):
+
+     7  local-data: "c.lab.example 300 A 10.1.0.3"
+     8  local-data-ptr: "10.1.0.3 300 c.lab.example"
+
+Add them to input.conf? [y/N]: y
+
+Added c.lab.example (10.1.0.3) and its reverse record to input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

@@ -1,0 +1,28 @@
+usage: unboundtool add [-Dy] [-f file] [-i address] [-n name] [-t ttl] [-z zone]
+       unboundtool check [-D] [-f file]
+       unboundtool fix [-Dnty] [-f file]
+       unboundtool hosts [-cis] [-f file] [-t types] [name | address ...]
+       unboundtool import [-DEny] [-f file] [-o file] [-z zone] [hosts]
+       unboundtool remove [-Dy] [-f file] [name | address]
+       unboundtool tidy [-Dny] [-f file]
+       unboundtool -h | -V
+
+Add, list, check, fix, import, remove and tidy the local zones and
+records of OpenBSD unbound(8).
+
+  add      add a host and its reverse record to
+           /var/unbound/etc/unbound.conf, asking for its
+           details
+  check    find mistakes in /var/unbound/etc/unbound.conf
+  fix      put right the records check finds wrong in
+           /var/unbound/etc/unbound.conf, adding missing
+           reverse records
+  hosts    list the local-data and local-data-ptr records in
+           /var/unbound/etc/unbound.conf
+  import   keep hosts listed by another tool, such as dhcptool,
+           in a file of their own that unbound.conf includes
+  remove   remove a host and its reverse record from
+           /var/unbound/etc/unbound.conf
+  tidy     lay out /var/unbound/etc/unbound.conf evenly
+
+Run "unboundtool COMMAND -h" for the options of a command.

@@ -1,0 +1,10 @@
+Name        Type   Data           TTL    Zone
+bento       A      192.168.10.8   10800  home.arpa
+bento-wifi  A      192.168.10.47  10800  home.arpa
+firewall    A      192.168.10.1   10800  home.arpa
+nas         AAAA   fd00::5        10800  home.arpa
+pi          A      192.168.10.2   10800  home.arpa
+pi-zero     A      192.168.10.3   10800  home.arpa
+www         CNAME  pi.home.arpa.  10800  home.arpa
+
+7 records: 5 A, 1 AAAA, 1 CNAME

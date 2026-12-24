@@ -1,0 +1,9 @@
+unboundtool: unknown option "-f": give the command first
+usage: unboundtool add [-Dy] [-f file] [-i address] [-n name] [-t ttl] [-z zone]
+       unboundtool check [-D] [-f file]
+       unboundtool fix [-Dnty] [-f file]
+       unboundtool hosts [-cis] [-f file] [-t types] [name | address ...]
+       unboundtool import [-DEny] [-f file] [-o file] [-z zone] [hosts]
+       unboundtool remove [-Dy] [-f file] [name | address]
+       unboundtool tidy [-Dny] [-f file]
+       unboundtool -h | -V

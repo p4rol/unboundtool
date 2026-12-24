@@ -1,0 +1,18 @@
+usage: unboundtool import [-DEny] [-f file] [-o file] [-z zone] [hosts]
+
+Keep the hosts listed as hosts(5) lines, "ADDRESS NAME", in a file
+of their own that an unbound.conf(5) file includes, with a reverse
+record for each address, then offer to reload unbound.  The lines
+come from the file hosts, or from standard input, such as:
+
+    dhcptool export hosts | doas unboundtool import
+
+  -D       do not test the new files with unbound-checkconf
+  -E       take an empty list, which leaves the file with no hosts
+  -n       only show what would change
+  -y       change the files without asking first
+  -f file  include from file instead of /var/unbound/etc/unbound.conf
+  -o file  write the hosts to file instead of imported-hosts.conf
+           next to it
+  -z zone  put names without a dot in zone
+  -h       show this help

@@ -1,0 +1,20 @@
+
+Line 10: the reverse record for 192.168.10.9 names gone.home.arpa,
+which has no A record:
+
+        local-data-ptr: "192.168.10.9 10800 gone.home.arpa"
+
+Taking the default: remove it.
+
+input.conf: 2 records to remove, 3 records to add:
+
+  after line 5: add the reverse record for firewall.home.arpa (192.168.10.1)
+      + local-data-ptr: "192.168.10.1 10800 firewall.home.arpa"
+  after line 6: add the reverse record for pi.home.arpa (192.168.10.2)
+      + local-data-ptr: "192.168.10.2 10800 pi.home.arpa"
+  after line 8: add the reverse record for nas.home.arpa (192.168.10.5)
+      + local-data-ptr: "192.168.10.5 10800 nas.home.arpa"
+  line 9: remove it: the same record is on line 6
+      - local-data: "pi.home.arpa  10800 A 192.168.10.2"
+  line 10: remove it: it names gone.home.arpa, which has no A record (asked)
+      - local-data-ptr: "192.168.10.9 10800 gone.home.arpa"

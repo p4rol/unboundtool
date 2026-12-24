@@ -1,0 +1,6 @@
+unboundtool: input.conf:4: local-data: bad.home.arpa: "192.168.10" is not an IPv4 address
+unboundtool: input.conf:5: a quoted value has no closing " on its line
+unboundtool: input.conf:7: include: "/var/unbound/etc/more.conf" is not read: its records are left out
+unboundtool: input.conf:8: "verbosty:" is not a keyword of unbound.conf
+unboundtool: input.conf:8: "1" is not a keyword: a keyword ends in ":"
+unboundtool: input.conf:11: "local-data:" is inside "forward-zone:", which does not take it: move it under "server:"

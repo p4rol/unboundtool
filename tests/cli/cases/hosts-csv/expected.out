@@ -1,0 +1,10 @@
+name,type,data,ttl,zone,address
+bento.home.arpa,A,192.168.10.8,10800,home.arpa,192.168.10.8
+bento-wifi.home.arpa,A,192.168.10.47,10800,home.arpa,192.168.10.47
+firewall.home.arpa,A,192.168.10.1,10800,home.arpa,192.168.10.1
+nas.home.arpa,AAAA,fd00::5,10800,home.arpa,fd00::5
+pi.home.arpa,A,192.168.10.2,10800,home.arpa,192.168.10.2
+pi-zero.home.arpa,A,192.168.10.3,10800,home.arpa,192.168.10.3
+www.home.arpa,CNAME,pi.home.arpa.,10800,home.arpa,
+1.10.168.192.in-addr.arpa,PTR,firewall.home.arpa,10800,168.192.in-addr.arpa,192.168.10.1
+2.10.168.192.in-addr.arpa,PTR,pi.home.arpa,10800,168.192.in-addr.arpa,192.168.10.2

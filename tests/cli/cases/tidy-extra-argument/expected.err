@@ -1,0 +1,2 @@
+unboundtool: unexpected argument "input.conf"
+usage: unboundtool tidy [-Dny] [-f file]

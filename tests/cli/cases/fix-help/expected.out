@@ -1,0 +1,16 @@
+usage: unboundtool fix [-Dnty] [-f file]
+
+Put right the records of an unbound.conf(5) file that check finds
+wrong: copies go, and reverse records are added, renamed or
+removed to match the A records.  Where the file does not show
+what is meant, it asks.  Then it offers to reload unbound.
+
+  -D       do not test the new file with unbound-checkconf
+  -n       only show what would change, taking the default
+           answers (exit 1 if anything would)
+  -t       also give records the TTL most records in their zone
+           have
+  -y       take the default answers, and save without asking
+           first
+  -f file  change file instead of /var/unbound/etc/unbound.conf
+  -h       show this help

@@ -1,0 +1,6 @@
+Name          Type   Data           TTL    Zone
+pi            A      192.168.10.2   10800  home.arpa
+www           CNAME  pi.home.arpa.  10800  home.arpa
+192.168.10.2  PTR    pi.home.arpa   10800  168.192.in-addr.arpa
+
+3 records: 1 A, 1 CNAME, 1 PTR

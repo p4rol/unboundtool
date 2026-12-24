@@ -1,0 +1,7 @@
+3 hosts from input.hosts.
+Names without a dot go in home.arpa, with TTL 10800.
+
+imported-hosts.conf changes, to 3 hosts:
+  - 192.168.10.77    extra.home.arpa
+
+imported-hosts.conf was changed since import wrote it, or has problems: those changes are lost.

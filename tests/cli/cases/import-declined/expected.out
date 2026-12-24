@@ -1,0 +1,24 @@
+3 hosts from input.hosts.
+Names without a dot go in home.arpa, with TTL 10800.
+
+imported-hosts.conf is new: 3 hosts.
+  + 192.168.10.2     pi.home.arpa
+  + 192.168.10.5     nas.home.arpa
+  + 192.168.10.9     pixel-01.home.arpa
+
+input.conf gets these lines at its end:
+
+  # The hosts unboundtool import writes:
+  include-toplevel: "imported-hosts.conf"
+
+2 of these hosts are also written by hand in input.conf.
+unbound answers the same with both, but a host that changes or goes later
+would stay behind there:
+  192.168.10.2     pi.home.arpa (line 10)
+  192.168.10.5     nas.home.arpa (line 12)
+
+Remove pi.home.arpa from input.conf? [Y/n]: 
+Remove nas.home.arpa from input.conf? [Y/n]: 
+
+Write imported-hosts.conf and change input.conf? [y/N]: n
+Stopped: nothing was changed.

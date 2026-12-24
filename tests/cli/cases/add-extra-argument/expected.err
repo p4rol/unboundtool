@@ -1,0 +1,2 @@
+unboundtool: unexpected argument "input.conf"
+usage: unboundtool add [-Dy] [-f file] [-i address] [-n name] [-t ttl] [-z zone]

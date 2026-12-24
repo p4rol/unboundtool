@@ -1,0 +1,19 @@
+
+input.conf: 2 records to change, 2 records to add:
+
+  after line 3: add the reverse record for a.home.arpa (192.168.10.2)
+      + local-data-ptr: "192.168.10.2 10800 a.home.arpa"
+  after line 4: add the reverse record for b.home.arpa (192.168.10.3)
+      + local-data-ptr: "192.168.10.3 10800 b.home.arpa"
+  line 5: change it: TTL 10800, as 2 of the 3 records in home.arpa have
+      - local-data: "c.home.arpa A 192.168.10.4"
+      + local-data: "c.home.arpa 10800 A 192.168.10.4"
+  line 6: change it: TTL 10800, as 2 of the 3 records in 168.192.in-addr.arpa have
+      - local-data-ptr: "192.168.10.4 c.home.arpa"
+      + local-data-ptr: "192.168.10.4 10800 c.home.arpa"
+
+Saved the changes to input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

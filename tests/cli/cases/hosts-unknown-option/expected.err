@@ -1,0 +1,2 @@
+unboundtool: unknown option -x
+usage: unboundtool hosts [-cis] [-f file] [-t types] [name | address ...]

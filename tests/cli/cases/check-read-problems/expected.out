@@ -1,0 +1,4 @@
+input.conf:3: note: pi.home.arpa (192.168.10.2) has no reverse record: unboundtool fix adds one
+input.conf:6: note: srv.home.arpa (192.168.10.4) has no reverse record: unboundtool fix adds one
+Record types: 2 A
+2 records, 1 local-zone: 6 problems reading the file, and no problems found in what was read, and 2 notes

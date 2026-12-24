@@ -1,0 +1,711 @@
+.\" Copyright (c) 2026 p4rol
+.\"
+.\" Permission to use, copy, modify, and distribute this software for any
+.\" purpose with or without fee is hereby granted, provided that the above
+.\" copyright notice and this permission notice appear in all copies.
+.\"
+.\" THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+.\" WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+.\" MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+.\" ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+.\" WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+.\" ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+.\" OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+.\"
+.Dd December 24, 2026
+.Dt UNBOUNDTOOL 1
+.Os
+.Sh NAME
+.Nm unboundtool
+.Nd manage the local zones and records of unbound
+.Sh SYNOPSIS
+.Nm unboundtool
+.Cm add
+.Op Fl Dy
+.Op Fl f Ar file
+.Op Fl i Ar address
+.Op Fl n Ar name
+.Op Fl t Ar ttl
+.Op Fl z Ar zone
+.Nm unboundtool
+.Cm check
+.Op Fl D
+.Op Fl f Ar file
+.Nm unboundtool
+.Cm fix
+.Op Fl Dnty
+.Op Fl f Ar file
+.Nm unboundtool
+.Cm hosts
+.Op Fl cis
+.Op Fl f Ar file
+.Op Fl t Ar types
+.Op Ar name | address ...
+.Nm unboundtool
+.Cm import
+.Op Fl DEny
+.Op Fl f Ar file
+.Op Fl o Ar file
+.Op Fl z Ar zone
+.Op Ar hosts
+.Nm unboundtool
+.Cm remove
+.Op Fl Dy
+.Op Fl f Ar file
+.Op Ar name | address
+.Nm unboundtool
+.Cm tidy
+.Op Fl Dny
+.Op Fl f Ar file
+.Nm unboundtool
+.Fl h | Fl V
+.Sh DESCRIPTION
+.Nm
+reads the configuration file of
+.Xr unbound 8 ,
+and works with the names that unbound answers for itself: its local-zone,
+local-data and local-data-ptr statements.
+Only
+.Cm add ,
+.Cm fix ,
+.Cm import ,
+.Cm remove
+and
+.Cm tidy
+change the file.
+.Pp
+Of the files that the configuration file includes,
+.Nm
+reads only the file that
+.Cm import
+writes, and reports the others as not read.
+.Cm check
+and
+.Cm hosts
+read its records with the others, and
+.Cm add
+and
+.Cm remove
+refuse its names and addresses.
+.Pp
+Before a command saves the file, it:
+.Bl -bullet
+.It
+shows the change and asks, unless
+.Fl y
+is given;
+.It
+tests the new file with
+.Xr unbound-checkconf 8 ;
+.It
+keeps the old file next to it as
+.Pa file.YYYY-MM-DD-HHMMSS.bak .
+.El
+.Pp
+It does not change a file that has problems, or a file that changed while it
+asked its questions.
+Changing
+.Pa /var/unbound/etc/unbound.conf
+needs root: run these commands with
+.Xr doas 1 .
+.Pp
+If unbound reads the file and is running,
+.Cm add ,
+.Cm fix ,
+.Cm import
+and
+.Cm remove
+offer to reload it with
+.Ql rcctl reload unbound .
+If unbound does not reload, they put the old files back and restart unbound
+with them.
+.Pp
+The options are:
+.Bl -tag -width Ds
+.It Fl h
+Show the commands, or, after a command, its options.
+.It Fl V
+Show the version.
+.El
+.Ss add
+.Nm
+.Cm add
+.Op Fl Dy
+.Op Fl f Ar file
+.Op Fl i Ar address
+.Op Fl n Ar name
+.Op Fl t Ar ttl
+.Op Fl z Ar zone
+.Pp
+Add a host: an A record and, by default, its reverse record.
+.Nm
+asks for each value that no option gives, one at a time:
+.Bl -enum
+.It
+the zone, if the file has more than one for host names; by default, the zone
+with the most A records;
+.It
+the host name, with or without the zone: letters, digits and
+.Ql -
+between the dots;
+.It
+the IPv4 address;
+.It
+the TTL, by default the TTL of most records in the zone;
+.Ql -
+gives none, which unbound reads as 3600 seconds;
+.It
+whether to add the reverse record, by default yes.
+.El
+.Pp
+.Nm
+refuses a name or an address that a record already has, gives the reason,
+and asks again.
+It checks a value from an option in the same way.
+If the address already has a reverse record,
+.Cm add
+says so and adds none.
+.Pp
+.Cm add
+puts the A record among the A records of its zone, in address order.
+The reverse record goes on the next line, or among the other reverse records
+if the file keeps them apart.
+.Bl -tag -width Ds
+.It Fl D
+Do not test the new file with
+.Xr unbound-checkconf 8 .
+.It Fl f Ar file
+Change
+.Ar file
+instead of
+.Pa /var/unbound/etc/unbound.conf .
+.It Fl i Ar address
+The IPv4 address.
+.It Fl n Ar name
+The host name.
+.It Fl t Ar ttl
+The TTL in seconds, a TTL such as
+.Ql 1h ,
+or
+.Ql -
+for none.
+.It Fl y
+Take the default answers, and save without asking.
+.Nm
+still asks for the name and the address, and whether to reload unbound.
+.It Fl z Ar zone
+The zone, by its name or its number in the list.
+.El
+.Ss check
+.Nm
+.Cm check
+.Op Fl D
+.Op Fl f Ar file
+.Pp
+Test the file with
+.Xr unbound-checkconf 8 ,
+then find the mistakes in its zones and records that unbound accepts:
+.Bl -bullet
+.It
+the same local-zone twice: unbound keeps the first;
+.It
+the same record twice;
+.It
+a name with two IPv4 addresses, or an address with two names;
+.It
+a reverse record that names a host without an A record, or a host at
+another address;
+.It
+an address with two reverse records;
+.It
+a record in no zone, which is usually a misspelt zone name;
+.It
+a host name with characters that a host name may not have;
+.It
+a record in a zone whose type ignores records, such as always_nxdomain;
+.It
+a host with the network or broadcast address of a network that an
+access-control line allows.
+.El
+.Pp
+.Cm check
+also writes notes, which are not problems, for:
+.Bl -bullet
+.It
+a record whose TTL differs from that of most records in its zone;
+.It
+a host without a reverse record, where one could go;
+.It
+a host outside every network that the access-control lines allow;
+.It
+an address that unbound listens on, but that no A record has.
+.El
+.Pp
+.Cm check
+writes each problem and note on a line of its own, with its line number.
+Then a line counts the records of each record type, and a last line counts
+the records, zones and problems.
+.Bl -tag -width Ds
+.It Fl D
+Do not run
+.Xr unbound-checkconf 8 .
+Without
+.Fl D ,
+its messages come first, and a file it refuses counts as one problem.
+.It Fl f Ar file
+Read
+.Ar file
+instead of
+.Pa /var/unbound/etc/unbound.conf .
+.El
+.Ss fix
+.Nm
+.Cm fix
+.Op Fl Dnty
+.Op Fl f Ar file
+.Pp
+Correct what
+.Cm check
+finds, where the file shows what is meant, and ask where it does not.
+In this order,
+.Cm fix :
+.Bl -enum
+.It
+removes the copies of a record, and keeps the first;
+.It
+asks which addresses of a name stay, by default all of them;
+.It
+makes each reverse record name the host at its address, and asks about one
+whose address no host has;
+.It
+with
+.Fl t ,
+gives each record the TTL of most records in its zone;
+.It
+adds the reverse records that
+.Cm check
+notes as missing;
+.It
+with
+.Fl t ,
+gives the new reverse records that TTL too.
+.El
+.Pp
+.Cm fix
+does not change a record with quotes,
+.Ql \e ,
+.Ql \&;
+or brackets inside, and says so.
+It lists each change, and marks the changes that come from an answer with
+.Ql (asked) .
+Then it asks before saving.
+.Bl -tag -width Ds
+.It Fl D
+Do not test the new file with
+.Xr unbound-checkconf 8 .
+.It Fl f Ar file
+Change
+.Ar file
+instead of
+.Pa /var/unbound/etc/unbound.conf .
+.It Fl n
+Show what would change with the default answers, and exit 1 if anything
+would.
+.It Fl t
+Also give records the TTL of most records in their zone.
+.It Fl y
+Take the default answers, and save without asking.
+.Nm
+still asks whether to reload unbound.
+.El
+.Ss hosts
+.Nm
+.Cm hosts
+.Op Fl cis
+.Op Fl f Ar file
+.Op Fl t Ar types
+.Op Ar name | address ...
+.Pp
+List the records, with the columns Name, Type, Data, TTL and Zone.
+A name is shown without its zone, and a reverse record by its address.
+A dash means that no zone holds the record.
+.Cm hosts
+sorts the records by name, with the reverse records last.
+It lists the records of the imported file too, with yes in a last column,
+Imported.
+A last line counts the records of each record type.
+.Pp
+Give names, with or without the zone, or IPv4 addresses to list only their
+records.
+A name also gives the reverse and CNAME records that point to it.
+.Bl -tag -width Ds
+.It Fl c
+Write CSV (RFC 4180) with a header line, in place of a table.
+Its fields are name, type, data, ttl, zone and address, with the full name,
+and imported when the imported file is read.
+.It Fl f Ar file
+Read
+.Ar file
+instead of
+.Pa /var/unbound/etc/unbound.conf .
+.It Fl i
+Sort by IPv4 address, each address before its reverse record.
+Records without one come last.
+.It Fl s
+Show only the number of records of each record type.
+.It Fl t Ar types
+List only the records of these record types, such as
+.Ql A,PTR .
+.El
+.Ss import
+.Nm
+.Cm import
+.Op Fl DEny
+.Op Fl f Ar file
+.Op Fl o Ar file
+.Op Fl z Ar zone
+.Op Ar hosts
+.Pp
+Keep the hosts that another program lists, such as
+.Ql dhcptool export hosts ,
+in a file of their own:
+.Pa imported-hosts.conf ,
+next to the configuration file.
+.Cm import
+reads
+.Xr hosts 5
+lines from the file
+.Ar hosts ,
+or from standard input.
+It leaves out each line with an IPv6 address, and counts them.
+Any other line that is not an address and one name is a mistake, and then
+nothing changes.
+.Pp
+Each host becomes an A record and a reverse record, as
+.Cm add
+writes them.
+A name without a dot goes in the zone with the most A records, or in the
+zone that
+.Fl z
+gives.
+.Cm import
+leaves out a name that the configuration file gives another address.
+.Pp
+.Cm import
+writes the whole file each time, but only when it changes.
+It does not replace a file of that name that it did not write.
+If someone changed the file since
+.Cm import
+wrote it,
+.Cm import
+asks before it replaces it.
+.Pp
+The first time,
+.Cm import
+adds an include-toplevel: line to the end of the configuration file.
+If that file has a copy of a host, written by hand,
+.Cm import
+asks whether to remove it.
+The default is yes.
+.Cm import
+tests the two new files together before it changes either of them.
+.Pp
+When the hosts come on standard input,
+.Cm import
+asks its questions on the terminal.
+.Bl -tag -width Ds
+.It Fl D
+Do not test the new files with
+.Xr unbound-checkconf 8 .
+.It Fl E
+Take an empty list, which leaves the file with no hosts.
+Without
+.Fl E ,
+.Cm import
+refuses an empty list, as a program that fails may write nothing.
+.It Fl f Ar file
+Change
+.Ar file
+instead of
+.Pa /var/unbound/etc/unbound.conf .
+.It Fl n
+Only show what would change.
+.It Fl o Ar file
+Write the hosts to
+.Ar file ,
+in the same directory, instead of
+.Pa imported-hosts.conf .
+.It Fl y
+Change the files without asking, and remove every copy written by hand.
+With
+.Fl y ,
+.Cm import
+does not replace a file that someone changed.
+.It Fl z Ar zone
+Put names without a dot in
+.Ar zone .
+.El
+.Ss remove
+.Nm
+.Cm remove
+.Op Fl Dy
+.Op Fl f Ar file
+.Op Ar name | address
+.Pp
+Remove a host: its A record, any copies of it, and the reverse records of its
+address that name it.
+A reverse record whose host has no A record at its address can be removed
+alone.
+.Pp
+Give the host by its name, with or without the zone, or by its address.
+Without one,
+.Cm remove
+lists the hosts and asks which, by number, name or address.
+If more than one host matches, it lists them and asks again.
+.Pp
+.Cm remove
+removes each record with its line, unless that line holds another statement.
+It also removes the comment lines directly above the A record.
+It shows the lines that go, and the records of the same name that stay.
+.Bl -tag -width Ds
+.It Fl D
+Do not test the new file with
+.Xr unbound-checkconf 8 .
+.It Fl f Ar file
+Change
+.Ar file
+instead of
+.Pa /var/unbound/etc/unbound.conf .
+.It Fl y
+Remove the host without asking.
+.Nm
+still asks whether to reload unbound.
+.El
+.Ss tidy
+.Nm
+.Cm tidy
+.Op Fl Dny
+.Op Fl f Ar file
+.Pp
+Lay the file out evenly.
+Only blanks change:
+.Bl -bullet
+.It
+A clause line, such as server:, is not indented, and other statements are
+one level in.
+.It
+A record is one level deeper than the local-zone line above it.
+.It
+One level is the indent that most statements already have, or else a tab.
+.It
+In a record that unbound reads word by word, the words are one blank apart.
+.It
+.Cm tidy
+removes blanks at the ends of lines.
+.El
+.Pp
+.Cm tidy
+lists the lines that change, and asks before saving.
+Unbound reads the new file the same way, so it does not need to reload.
+.Bl -tag -width Ds
+.It Fl D
+Do not test the new file with
+.Xr unbound-checkconf 8 .
+.It Fl f Ar file
+Tidy
+.Ar file
+instead of
+.Pa /var/unbound/etc/unbound.conf .
+.It Fl n
+List what would change, and exit 1 if anything would.
+.It Fl y
+Save without asking.
+.El
+.Pp
+.Nm
+shows a backslash and each byte that is not printable ASCII as
+.Xr vis 1
+does, such as
+.Ql \e\e
+and
+.Ql \ex1b .
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa /var/unbound/etc/unbound.conf
+the configuration file
+.It Pa /var/unbound/etc/unbound.conf.YYYY-MM-DD-HHMMSS.bak
+the file before each change;
+.Nm
+never deletes these
+.It Pa /var/unbound/etc/imported-hosts.conf
+the hosts that
+.Cm import
+keeps
+.It Pa /var/unbound/etc/imported-hosts.conf.YYYY-MM-DD-HHMMSS.bak
+the imported file before each change
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Cm check
+exits 1 if it finds a problem; notes do not count.
+.Cm hosts
+exits 1 if a name or address has no record, or if
+.Fl t
+lists none.
+.Cm fix Fl n ,
+.Cm import Fl n
+and
+.Cm tidy Fl n
+exit 1 if something would change.
+A command that changes the file exits 1 if it stops before saving, such as
+after the answer no.
+.Pp
+If
+.Nm
+cannot read part of the file, it writes a message about each part to
+standard error, with its line number.
+It works with the rest of the file, but exits 1.
+.Sh EXAMPLES
+Add a host, answering the questions:
+.Bd -literal -offset indent
+$ doas unboundtool add
+Host name (in home.arpa): nas
+IP address: 192.168.10.52
+TTL in seconds (- for none: unbound then uses 3600) [10800]:
+Also add the reverse record (local-data-ptr)? [Y/n]:
+
+It goes in local-zone home.arpa (line 9), after router.home.arpa \e
+(line 30):
+
+    31  local-data: "nas.home.arpa 10800 A 192.168.10.52"
+    32  local-data-ptr: "192.168.10.52 10800 nas.home.arpa"
+
+Add them to /var/unbound/etc/unbound.conf? [y/N]: y
+.Ed
+.Pp
+Add a host from a script, then reload unbound:
+.Bd -literal -offset indent
+$ doas unboundtool add -y -n printer -i 192.168.10.53 </dev/null
+$ doas rcctl reload unbound
+.Ed
+.Pp
+Remove a host, with its reverse record:
+.Bd -literal -offset indent
+$ doas unboundtool remove nas
+
+These lines go from /var/unbound/etc/unbound.conf:
+
+    31          local-data: "nas.home.arpa 10800 A 192.168.10.52"
+    32          local-data-ptr: "192.168.10.52 10800 nas.home.arpa"
+
+Remove them from /var/unbound/etc/unbound.conf? [y/N]: y
+.Ed
+.Pp
+See what fixing the file would change, then do it:
+.Bd -literal -offset indent
+$ unboundtool fix -n
+
+/var/unbound/etc/unbound.conf: 12 records to add:
+
+  after line 10: add the reverse record for firewall.home.arpa \e
+(192.168.10.1)
+      + local-data-ptr: "192.168.10.1 10800 firewall.home.arpa"
+  after line 11: add the reverse record for pi.home.arpa \e
+(192.168.10.2)
+      + local-data-ptr: "192.168.10.2 10800 pi.home.arpa"
+  ...
+$ doas unboundtool fix
+.Ed
+.Pp
+See what tidying the file would change, then do it:
+.Bd -literal -offset indent
+$ unboundtool tidy -n
+$ doas unboundtool tidy
+.Ed
+.Pp
+List the records by address:
+.Bd -literal -offset indent
+$ unboundtool hosts -i
+Name          Type  Data                TTL    Zone
+firewall      A     192.168.10.1        10800  home.arpa
+192.168.10.1  PTR   firewall.home.arpa  10800  168.192.in-addr.arpa
+pi            A     192.168.10.2        10800  home.arpa
+.Ed
+.Pp
+List the records of one host, then count the records of each record type:
+.Bd -literal -offset indent
+$ unboundtool hosts pi
+Name          Type  Data          TTL    Zone                  Imported
+pi            A     192.168.10.2  10800  home.arpa             yes
+192.168.10.2  PTR   pi.home.arpa  10800  168.192.in-addr.arpa  yes
+
+2 records (2 imported): 1 A, 1 PTR
+$ unboundtool hosts -s
+Type    Records  Imported
+A            12        11
+PTR          12        11
+Total        24        22
+.Ed
+.Pp
+Check the file unbound is using:
+.Bd -literal -offset indent
+$ unboundtool check
+/var/unbound/etc/unbound.conf:12: 192.168.10.5 is also the \e
+address of box.home.arpa on line 11
+Record types: 12 A
+12 records, 1 local-zone: 1 problem found
+.Ed
+.Pp
+Keep dhcpd's hosts in unbound, after seeing what would change:
+.Bd -literal -offset indent
+$ dhcptool export hosts | unboundtool import -n
+$ dhcptool export hosts | doas unboundtool import
+11 hosts from standard input.
+Names without a dot go in home.arpa, with TTL 10800.
+
+/var/unbound/etc/imported-hosts.conf is new: 11 hosts.
+  + 192.168.10.2     pi.home.arpa
+  ...
+
+/var/unbound/etc/unbound.conf gets these lines at its end:
+
+  # The hosts unboundtool import writes:
+  include-toplevel: "/var/unbound/etc/imported-hosts.conf"
+.Ed
+.Pp
+Check a new file before installing it:
+.Bd -literal -offset indent
+$ unboundtool check -f unbound.conf.new
+.Ed
+.Sh SEE ALSO
+.Xr doas 1 ,
+.Xr vis 1 ,
+.Xr hosts 5 ,
+.Xr unbound.conf 5 ,
+.Xr rcctl 8 ,
+.Xr unbound 8 ,
+.Xr unbound-checkconf 8
+.Sh AUTHORS
+.An p4rol
+.Sh CAVEATS
+Without
+.Xr unbound-checkconf 8 ,
+.Cm check
+and
+.Cm hosts
+do not check everything that unbound checks.
+.Pp
+.Nm
+knows the keywords of unbound 1.26.1.
+It reports a keyword that a later version added as not a keyword.
+.Pp
+An interrupt, such as Ctrl-C, while a command saves its files takes effect
+when the files are whole again.
+The new files are then in place with their backups, or the old files are
+back.
+.Pp
+.Nm
+does not change a file if the name of its backup would be longer than
+.Dv PATH_MAX ,
+1024 bytes on
+.Ox .

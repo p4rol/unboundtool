@@ -1,0 +1,5 @@
+Name          Type  Data                TTL    Zone
+firewall      A     192.168.10.1        10800  home.arpa
+192.168.10.1  PTR   firewall.home.arpa  10800  168.192.in-addr.arpa
+
+2 records: 1 A, 1 PTR

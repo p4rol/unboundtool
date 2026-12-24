@@ -1,0 +1,1 @@
+unboundtool: -z example.org: not a local-zone of input.conf for host names; it has home.arpa

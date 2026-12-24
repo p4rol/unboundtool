@@ -1,0 +1,5 @@
+Name          Type  Data                TTL    Zone
+192.168.10.1  PTR   firewall.home.arpa  10800  168.192.in-addr.arpa
+192.168.10.2  PTR   pi.home.arpa        10800  168.192.in-addr.arpa
+
+2 records: 2 PTR

@@ -1,0 +1,5 @@
+# Written by unboundtool import.  Do not change it here: the next import
+# replaces it.  Change the hosts where they come from, then import
+# them again, such as: dhcptool export hosts | doas unboundtool import
+# check 5f6ec48b544460f6
+server:

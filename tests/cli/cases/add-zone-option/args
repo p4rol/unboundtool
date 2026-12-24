@@ -1,0 +1,1 @@
+add -D -y -z home.arpa. -n nas -i 192.168.10.52 -f input.conf

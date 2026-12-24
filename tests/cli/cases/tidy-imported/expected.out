@@ -1,0 +1,6 @@
+input.conf: one level is a tab, as most statements have it;
+local-zone lines are one level in, their records one level in.
+3 lines change:
+
+  lines 6-8: indented a tab, now 2 tabs
+

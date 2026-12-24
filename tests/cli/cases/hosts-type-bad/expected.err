@@ -1,0 +1,2 @@
+unboundtool: -t: "1x" is not a record type
+usage: unboundtool hosts [-cis] [-f file] [-t types] [name | address ...]

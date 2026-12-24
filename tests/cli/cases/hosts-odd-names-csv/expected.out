@@ -1,0 +1,4 @@
+name,type,data,ttl,zone,address
+a\\tb.test,A,10.0.0.1,3600,test,10.0.0.1
+caf\xc3\x83\xc2\xa9.test,A,10.0.0.2,3600,test,10.0.0.2
+x.test,TXT,"\\""a,b\\""",3600,test,

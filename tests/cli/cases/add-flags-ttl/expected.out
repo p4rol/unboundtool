@@ -1,0 +1,11 @@
+
+It goes in local-zone home.arpa (line 6), after router.home.arpa (line 11):
+
+    12  local-data: "nas.home.arpa 3600 A 192.168.10.52"
+    13  local-data-ptr: "192.168.10.52 3600 nas.home.arpa"
+
+Added nas.home.arpa (192.168.10.52) and its reverse record to input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

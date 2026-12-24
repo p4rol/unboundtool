@@ -1,0 +1,16 @@
+
+pi.home.arpa has 2 addresses, and unbound gives out each in turn:
+
+     1  pi.home.arpa                 192.168.10.2     line 3
+     2  pi.home.arpa                 192.168.10.20    line 4
+
+Which address stays: 1 to 2, or a for all [a]: a
+
+192.168.10.4 has 2 reverse records, and none or more than one names a host
+with that address:
+
+     1  a.home.arpa                  192.168.10.4     line 8
+     2  b.home.arpa                  192.168.10.4     line 9
+
+Which one stays: 1 to 2, or a for all [a]: 
+Stopped: nothing was changed.

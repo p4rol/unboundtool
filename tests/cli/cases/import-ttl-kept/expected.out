@@ -1,0 +1,6 @@
+3 hosts from input.hosts.
+Names without a dot go in home.arpa, with TTL 10800.
+
+imported-hosts.conf already holds these 3 hosts.
+
+Nothing to change.

@@ -1,0 +1,8 @@
+10.0.0.2 a
+10.0.0.2 b
+10.0.0.3 a.lab.
+#unbound.conf
+server:
+local-zone: "lab." static
+local-zone: "home.arpa" static
+	local-data: "a.lab 300 A 10.0.0.9"

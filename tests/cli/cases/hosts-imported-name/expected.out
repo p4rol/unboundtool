@@ -1,0 +1,7 @@
+Name          Type  Data                TTL    Zone                  Imported
+firewall      A     192.168.10.1        10800  home.arpa             -
+nas           A     192.168.10.5        10800  home.arpa             yes
+192.168.10.1  PTR   firewall.home.arpa  10800  168.192.in-addr.arpa  -
+192.168.10.5  PTR   nas.home.arpa       10800  168.192.in-addr.arpa  yes
+
+4 records (2 imported): 2 A, 2 PTR

@@ -1,0 +1,63 @@
+
+pi.home.arpa has 2 addresses, and unbound gives out each in turn:
+
+     1  pi.home.arpa                 192.168.10.2     line 3
+     2  pi.home.arpa                 192.168.10.20    line 4
+
+Which address stays: 1 to 2, or a for all [a]: 3
+  Not accepted: give a number from 1 to 2, or a.
+Which address stays: 1 to 2, or a for all [a]: 1
+
+192.168.10.4 has 2 reverse records, and none or more than one names a host
+with that address:
+
+     1  a.home.arpa                  192.168.10.4     line 8
+     2  b.home.arpa                  192.168.10.4     line 9
+
+Which one stays: 1 to 2, or a for all [a]: x
+  Not accepted: give a number from 1 to 2, or a.
+Which one stays: 1 to 2, or a for all [a]: 2
+
+Line 10: the reverse record for 192.168.10.30 names nas.home.arpa,
+whose address is 192.168.10.5 (line 11); no A record has 192.168.10.30:
+
+        local-data-ptr: "192.168.10.30 nas.home.arpa"
+
+Remove it? [Y/n]: 
+
+192.168.10.8 is the address of these hosts, and has no reverse record:
+
+     1  bento.home.arpa              192.168.10.8     line 5
+     2  bento-eth.home.arpa          192.168.10.8     line 6
+
+Which host should its reverse record name: 1 to 2, or n for none [n]: 2
+
+input.conf: 4 records to remove, 1 record to change, 3 records to add:
+
+  line 4: remove it: pi.home.arpa keeps 192.168.10.2 (line 3) (asked)
+      - local-data: "pi.home.arpa A 192.168.10.20"
+  line 8: remove it: the reverse record for 192.168.10.4 on line 9 stays (asked)
+      - local-data-ptr: "192.168.10.4 a.home.arpa"
+  before line 9: add the reverse record for pi.home.arpa (192.168.10.2)
+      + local-data-ptr: "192.168.10.2 pi.home.arpa"
+  line 9: change it: 192.168.10.4 is the address of srv.home.arpa, not of b.home.arpa
+      - local-data-ptr: "192.168.10.4 b.home.arpa"
+      + local-data-ptr: "192.168.10.4 srv.home.arpa"
+  after line 9: add the reverse record for nas.home.arpa (192.168.10.5)
+      + local-data-ptr: "192.168.10.5 nas.home.arpa"
+  after line 9: add the reverse record for bento-eth.home.arpa (192.168.10.8) (asked)
+      + local-data-ptr: "192.168.10.8 bento-eth.home.arpa"
+  line 10: remove it: it names nas.home.arpa, whose address is 192.168.10.5 (line 11) (asked)
+      - local-data-ptr: "192.168.10.30 nas.home.arpa"
+  line 12: remove it: it names pi.home.arpa at 192.168.10.20, which goes (line 4) (asked)
+      - local-data-ptr: "192.168.10.20 pi.home.arpa"
+
+unboundtool check still finds 1 problem that fix leaves to you.
+
+Make these changes to input.conf? [y/N]: y
+
+Saved the changes to input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

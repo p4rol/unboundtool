@@ -1,0 +1,6 @@
+Name                 Type  Data       TTL   Zone
+a\\tb                A     10.0.0.1   3600  test
+caf\xc3\x83\xc2\xa9  A     10.0.0.2   3600  test
+x                    TXT   \\"a,b\\"  3600  test
+
+3 records: 2 A, 1 TXT

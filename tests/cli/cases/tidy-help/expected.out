@@ -1,0 +1,13 @@
+usage: unboundtool tidy [-Dny] [-f file]
+
+Lay out an unbound.conf(5) file evenly: statements one level in
+from their clause, records one level in from their local-zone,
+using the indent most of the file already uses; blanks in
+records evened out and blanks at the ends of lines removed.
+Only blanks change.
+
+  -D       do not test the new file with unbound-checkconf
+  -n       only show what would change (exit 1 if anything would)
+  -y       save without asking first
+  -f file  tidy file instead of /var/unbound/etc/unbound.conf
+  -h       show this help

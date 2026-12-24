@@ -1,0 +1,2 @@
+unboundtool: input.conf:3: local-data: pi.home.arpa: "192.168.10" is not an IPv4 address
+unboundtool: input.conf has problems: fix them before adding a host

@@ -1,0 +1,25 @@
+Hosts:
+
+     1  firewall.home.arpa           192.168.10.1     line 6
+     2  pi.home.arpa                 192.168.10.2     line 7
+     3  pi-zero.home.arpa            192.168.10.3     line 8
+     4  nas.home.arpa                192.168.10.52    line 10, with its reverse record
+
+Which host: its number, name or address: nas
+
+These lines go from input.conf:
+
+     9          # the NAS in the cellar
+    10          local-data: "nas.home.arpa 10800 A 192.168.10.52"
+    11          local-data-ptr: "192.168.10.52 10800 nas.home.arpa"
+
+  Stays: www.home.arpa CNAME (line 12), which points to it.
+  Stays: nas.home.arpa TXT (line 13).
+
+Remove them from input.conf? [y/N]: y
+
+Removed nas.home.arpa (192.168.10.52) and its reverse record from input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

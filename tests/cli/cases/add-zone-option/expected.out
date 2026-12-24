@@ -1,0 +1,11 @@
+
+It goes in local-zone home.arpa (line 2), after pi.home.arpa (line 3):
+
+     4  local-data: "nas.home.arpa 10800 A 192.168.10.52"
+     5  local-data-ptr: "192.168.10.52 10800 nas.home.arpa"
+
+Added nas.home.arpa (192.168.10.52) and its reverse record to input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

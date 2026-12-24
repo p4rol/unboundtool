@@ -1,0 +1,2 @@
+unboundtool: input.conf:3: a quoted value has no closing " on its line
+unboundtool: input.conf has problems reading it: put them right by hand first

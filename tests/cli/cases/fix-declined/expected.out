@@ -1,0 +1,43 @@
+
+pi.home.arpa has 2 addresses, and unbound gives out each in turn:
+
+     1  pi.home.arpa                 192.168.10.2     line 3
+     2  pi.home.arpa                 192.168.10.20    line 4
+
+Which address stays: 1 to 2, or a for all [a]: a
+
+192.168.10.4 has 2 reverse records, and none or more than one names a host
+with that address:
+
+     1  a.home.arpa                  192.168.10.4     line 8
+     2  b.home.arpa                  192.168.10.4     line 9
+
+Which one stays: 1 to 2, or a for all [a]: a
+
+Line 10: the reverse record for 192.168.10.30 names nas.home.arpa,
+whose address is 192.168.10.5 (line 11); no A record has 192.168.10.30:
+
+        local-data-ptr: "192.168.10.30 nas.home.arpa"
+
+Remove it? [Y/n]: 
+
+192.168.10.8 is the address of these hosts, and has no reverse record:
+
+     1  bento.home.arpa              192.168.10.8     line 5
+     2  bento-eth.home.arpa          192.168.10.8     line 6
+
+Which host should its reverse record name: 1 to 2, or n for none [n]: n
+
+input.conf: 1 record to remove, 2 records to add:
+
+  after line 3: add the reverse record for pi.home.arpa (192.168.10.2)
+      + local-data-ptr: "192.168.10.2 pi.home.arpa"
+  line 10: remove it: it names nas.home.arpa, whose address is 192.168.10.5 (line 11) (asked)
+      - local-data-ptr: "192.168.10.30 nas.home.arpa"
+  after line 11: add the reverse record for nas.home.arpa (192.168.10.5)
+      + local-data-ptr: "192.168.10.5 nas.home.arpa"
+
+unboundtool check still finds 5 problems that fix leaves to you.
+
+Make these changes to input.conf? [y/N]: n
+Stopped: nothing was changed.

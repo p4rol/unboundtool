@@ -1,0 +1,1 @@
+unboundtool: pixel-01 is in imported-hosts.conf (line 10), which unboundtool import writes: change it where the hosts come from, then import them again

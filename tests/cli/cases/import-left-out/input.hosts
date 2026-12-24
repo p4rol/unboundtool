@@ -1,0 +1,11 @@
+# Hosts that cannot all be imported as they are
+192.168.10.30	www
+192.168.10.31	firewall
+192.168.10.32	bad_name
+192.168.10.33	x.example.
+fd00::1		v6host
+192.168.10.34	twice
+192.168.10.34	twice
+192.168.10.35	one
+192.168.10.35	two
+192.168.10.1	gw	# the firewall's address, under another name

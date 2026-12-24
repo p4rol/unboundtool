@@ -1,0 +1,18 @@
+Host name (in home.arpa): b
+IP address: 192.168.10.20
+TTL in seconds (- for none: unbound then uses 3600) [-]: 
+Also add the reverse record (local-data-ptr)? [Y/n]: 
+
+It goes in local-zone home.arpa (line 2), after a.home.arpa (line 3),
+and the reverse record among the others, after 192.168.10.10 (line 7):
+
+     4  local-data: "b.home.arpa A 192.168.10.20"
+     9  local-data-ptr: "192.168.10.20 b.home.arpa"
+
+Add them to input.conf? [y/N]: y
+
+Added b.home.arpa (192.168.10.20) and its reverse record to input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

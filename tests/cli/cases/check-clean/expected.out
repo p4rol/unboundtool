@@ -1,0 +1,5 @@
+input.conf:12: note: pi-zero.home.arpa (192.168.10.3) has no reverse record: unboundtool fix adds one
+input.conf:13: note: bento.home.arpa (192.168.10.8) has no reverse record: unboundtool fix adds one
+input.conf:14: note: bento-wifi.home.arpa (192.168.10.47) has no reverse record: unboundtool fix adds one
+Record types: 5 A, 1 AAAA, 1 CNAME, 2 PTR
+9 records, 1 local-zone: no problems found, and 3 notes

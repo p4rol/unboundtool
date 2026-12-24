@@ -1,0 +1,1 @@
+remove -D -y -f input.conf 192.168.10.20

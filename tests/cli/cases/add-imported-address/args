@@ -1,0 +1,1 @@
+add -D -y -f input.conf -n newhost -i 192.168.10.9

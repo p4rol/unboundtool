@@ -1,0 +1,13 @@
+usage: unboundtool hosts [-cis] [-f file] [-t types] [name | address ...]
+
+List the local-data and local-data-ptr records in an
+unbound.conf(5) file, and in the file unboundtool import writes
+if it includes that.  A last line counts the records of each type.
+Names and IPv4 addresses limit the list to their records.
+
+  -c        write CSV instead of a table
+  -i        sort by IP address instead of name
+  -s        count the records of each type, and list none
+  -f file   read file instead of /var/unbound/etc/unbound.conf
+  -t types  list only these record types, such as A,PTR
+  -h        show this help

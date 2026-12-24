@@ -1,0 +1,11 @@
+
+These lines go from input.conf:
+
+     2  local-zone: test static local-data: "a.test A 10.0.0.1" # one line
+        only this part of it: local-data: "a.test A 10.0.0.1"
+
+Removed a.test (10.0.0.1) from input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

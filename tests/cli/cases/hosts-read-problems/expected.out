@@ -1,0 +1,5 @@
+Name  Type  Data          TTL    Zone
+pi    A     192.168.10.2  10800  home.arpa
+srv   A     192.168.10.4  10800  home.arpa
+
+2 records: 2 A

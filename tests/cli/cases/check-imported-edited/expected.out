@@ -1,0 +1,4 @@
+input.conf:15: imported-hosts.conf was changed since unboundtool import wrote it: the next import puts it back
+imported-hosts.conf:8: note: extra.home.arpa (192.168.10.77) has no reverse record: unboundtool fix adds one
+Record types: 5 A, 4 PTR
+9 records (7 imported), 1 local-zone: 1 problem found, and 1 note

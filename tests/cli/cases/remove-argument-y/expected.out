@@ -1,0 +1,15 @@
+
+These lines go from input.conf:
+
+     9          # the NAS in the cellar
+    10          local-data: "nas.home.arpa 10800 A 192.168.10.52"
+    11          local-data-ptr: "192.168.10.52 10800 nas.home.arpa"
+
+  Stays: www.home.arpa CNAME (line 12), which points to it.
+  Stays: nas.home.arpa TXT (line 13).
+
+Removed nas.home.arpa (192.168.10.52) and its reverse record from input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

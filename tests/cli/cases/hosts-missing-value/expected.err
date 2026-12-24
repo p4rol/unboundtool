@@ -1,0 +1,2 @@
+unboundtool: option -f needs a value
+usage: unboundtool hosts [-cis] [-f file] [-t types] [name | address ...]

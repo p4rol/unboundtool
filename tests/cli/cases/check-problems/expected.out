@@ -1,0 +1,14 @@
+input.conf:3: note: pi.home.arpa (192.168.10.2) has no reverse record: unboundtool fix asks which name it gives
+input.conf:4: pi.home.arpa has a second address, 192.168.10.20, besides 192.168.10.2 on line 3: unbound gives out both
+input.conf:4: note: pi.home.arpa (192.168.10.20) has no reverse record: unboundtool fix adds one
+input.conf:5: 192.168.10.2 is also the address of pi.home.arpa on line 3
+input.conf:5: note: bento.home.arpa (192.168.10.2) has no reverse record: unboundtool fix asks which name it gives
+input.conf:6: nas.home.arap is in no local-zone, so unbound makes a transparent zone for it: is the zone name right?
+input.conf:7: "my_nas.home.arpa" is not a host name: use letters, digits and "-" between the dots
+input.conf:8: note: srv.home.arpa A has TTL 3600, while 5 of the 6 records in home.arpa have 10800
+input.conf:9: srv.home.arpa A: the same record is on line 8
+input.conf:10: the reverse record for 192.168.10.9 names gone.home.arpa, which has no A record
+input.conf:11: the reverse record for 192.168.10.4 names pi.home.arpa, whose address is 192.168.10.2 (line 3)
+input.conf:12: local-zone "home.arpa" is already on line 2: unbound keeps that one
+Record types: 7 A, 2 PTR
+9 records, 2 local-zones: 8 problems found, and 4 notes

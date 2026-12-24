@@ -1,0 +1,10 @@
+usage: unboundtool remove [-Dy] [-f file] [name | address]
+
+Remove a host and its reverse record from an unbound.conf(5)
+file, chosen from a list if not given, then offer to reload
+unbound.
+
+  -D       do not test the new file with unbound-checkconf
+  -y       remove it without asking first
+  -f file  change file instead of /var/unbound/etc/unbound.conf
+  -h       show this help

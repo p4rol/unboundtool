@@ -1,0 +1,3 @@
+unboundtool: input.conf has no local-zone for host names, such as
+    local-zone: "home.arpa" static
+add one under server: first

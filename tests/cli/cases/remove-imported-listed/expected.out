@@ -1,0 +1,8 @@
+Hosts:
+
+     1  firewall.home.arpa           192.168.10.1     line 7, with its reverse record
+
+Which host: its number, name or address: nas
+  Not accepted: nas is in imported-hosts.conf (line 8), which unboundtool import writes: change it where the hosts come from, then import them again.
+Which host: its number, name or address: 
+Stopped: nothing was changed.

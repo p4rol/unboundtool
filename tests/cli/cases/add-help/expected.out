@@ -1,0 +1,15 @@
+usage: unboundtool add [-Dy] [-f file] [-i address] [-n name] [-t ttl] [-z zone]
+
+Add a host to an unbound.conf(5) file, with its reverse record,
+asking for what is not given, then offer to reload unbound.
+
+  -D          do not test the new file with unbound-checkconf
+  -y          take the default answers, and add it without
+              asking first
+  -f file     change file instead of
+              /var/unbound/etc/unbound.conf
+  -i address  its IPv4 address
+  -n name     its name, with or without the zone
+  -t ttl      its TTL in seconds, or - for none
+  -z zone     the local-zone it goes in
+  -h          show this help

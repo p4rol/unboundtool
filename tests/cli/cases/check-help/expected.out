@@ -1,0 +1,9 @@
+usage: unboundtool check [-D] [-f file]
+
+Test an unbound.conf(5) file with unbound-checkconf, then find
+mistakes among its local zones and records, those of the file
+unboundtool import writes included.
+
+  -D       do not run unbound-checkconf
+  -f file  read file instead of /var/unbound/etc/unbound.conf
+  -h       show this help

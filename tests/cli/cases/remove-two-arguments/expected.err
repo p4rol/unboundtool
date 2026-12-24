@@ -1,0 +1,2 @@
+unboundtool: unexpected argument "b"
+usage: unboundtool remove [-Dy] [-f file] [name | address]

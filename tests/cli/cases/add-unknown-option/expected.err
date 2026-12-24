@@ -1,0 +1,2 @@
+unboundtool: unknown option -x
+usage: unboundtool add [-Dy] [-f file] [-i address] [-n name] [-t ttl] [-z zone]

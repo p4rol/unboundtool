@@ -1,0 +1,10 @@
+
+These lines go from input.conf:
+
+     6          local-data-ptr: "192.168.10.9 old.home.arpa"
+
+Removed the reverse record for 192.168.10.9, naming old.home.arpa, from input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

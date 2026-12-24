@@ -1,0 +1,2 @@
+unboundtool: unknown option -n
+usage: unboundtool check [-D] [-f file]

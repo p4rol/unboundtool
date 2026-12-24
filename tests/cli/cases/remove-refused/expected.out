@@ -1,0 +1,25 @@
+Hosts:
+
+     1  firewall.home.arpa           192.168.10.1     line 6
+     2  pi.home.arpa                 192.168.10.2     line 7
+     3  pi-zero.home.arpa            192.168.10.3     line 8
+     4  nas.home.arpa                192.168.10.52    line 10, with its reverse record
+
+  Not accepted: no host in the file answers to "nowhere".
+Which host: its number, name or address: 99
+  Not accepted: the list goes from 1 to 4.
+Which host: its number, name or address: nas.lan
+  Not accepted: no host in the file answers to "nas.lan".
+Which host: its number, name or address: firewall
+
+These lines go from input.conf:
+
+     6          local-data: "firewall.home.arpa  10800 A 192.168.10.1"
+
+Remove it from input.conf? [y/N]: y
+
+Removed firewall.home.arpa (192.168.10.1) from input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

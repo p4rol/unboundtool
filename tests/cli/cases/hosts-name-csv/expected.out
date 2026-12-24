@@ -1,0 +1,4 @@
+name,type,data,ttl,zone,address
+pi.home.arpa,A,192.168.10.2,10800,home.arpa,192.168.10.2
+www.home.arpa,CNAME,pi.home.arpa.,10800,home.arpa,
+2.10.168.192.in-addr.arpa,PTR,pi.home.arpa,10800,168.192.in-addr.arpa,192.168.10.2

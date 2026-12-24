@@ -1,0 +1,18 @@
+
+input.conf: 1 record to add:
+
+  after line 7: add the reverse record for pi.home.arpa (192.168.10.2)
+      + local-data-ptr: "192.168.10.2 pi.home.arpa"
+
+Left as they are:
+
+  line 5: the reverse record for 192.168.10.5 should name nas.home.arpa, but fix cannot rewrite it as it is written
+  line 6: the reverse record for 192.168.10.11 names router.example.net, which is in no zone of this file
+
+unboundtool check still finds 4 problems that fix leaves to you.
+
+Saved the changes to input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

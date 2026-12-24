@@ -1,0 +1,5 @@
+unboundtool: input.hosts:2: "notanip" is not an IPv4 address
+unboundtool: input.hosts:3: 192.168.10.40 has no name
+unboundtool: input.hosts:4: 192.168.10.41 has more than one name: aliases are not imported
+unboundtool: input.hosts:5: "192.168.10.042" is not an IPv4 address
+unboundtool: input.hosts has lines that are not hosts: nothing was changed

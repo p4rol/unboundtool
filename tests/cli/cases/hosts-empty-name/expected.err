@@ -1,0 +1,2 @@
+unboundtool: an empty name
+usage: unboundtool hosts [-cis] [-f file] [-t types] [name | address ...]

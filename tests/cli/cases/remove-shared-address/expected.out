@@ -1,0 +1,18 @@
+More than one answers to it:
+
+     1  pi.home.arpa                 192.168.10.20    line 4
+     2  bento.home.arpa              192.168.10.20    line 5
+
+Which of them, 1 to 2: 1
+
+These lines go from input.conf:
+
+     4          local-data: "pi.home.arpa A 192.168.10.20"
+
+  Stays: pi.home.arpa A (line 3).
+
+Removed pi.home.arpa (192.168.10.20) from input.conf.
+The previous version is input.conf.DATE.bak.
+
+unbound reads /var/unbound/etc/unbound.conf, not input.conf,
+so it was not reloaded.

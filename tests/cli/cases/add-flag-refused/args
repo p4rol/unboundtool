@@ -1,0 +1,1 @@
+add -D -n pi -i 192.168.10.52 -f input.conf
