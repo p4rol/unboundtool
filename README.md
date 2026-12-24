@@ -149,8 +149,8 @@ The program goes in `/usr/local/bin` and the manual in `/usr/local/man`.
 The completions for the fish shell go in
 `/usr/local/share/fish/vendor_completions.d`. With them, Tab in fish completes
 the commands, the options, the names and the zones, also after `doas`.
-`make test` runs on OpenBSD, and needs `/usr/sbin/unbound-checkconf` for its
-`unbound-checkconf` tests.
+unboundtool is tested on OpenBSD 8.0. `make test` runs on OpenBSD, and needs
+`/usr/sbin/unbound-checkconf` for its `unbound-checkconf` tests.
 
 ## Development
 
@@ -169,6 +169,11 @@ read. [CHANGELOG.md](CHANGELOG.md) lists the changes in each release.
   compare its answers with the files.
 - `tidy` writes all records in one way: the final dot, the class, the TTL
   and the quotes.
+
+## Bugs
+
+Report bugs in [GitHub Issues](https://github.com/p4rol/unboundtool/issues).
+Report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## Licence
 
