@@ -66,7 +66,9 @@ Every bug fix comes with a test that fails without it.
 - `tests/test_screenshots.sh`: the pictures in `docs/screenshots` match
   what the program prints now. `make screenshots` draws them again, with
   `tools/screenshots.sh` and `tools/term_svg.awk`, from the made-up
-  `docs/screenshots/unbound.conf`; look at them before committing.
+  `docs/screenshots/unbound.conf`, with the answers in
+  `docs/screenshots/add.answers` and the list in `docs/screenshots/hosts.txt`;
+  look at them before committing.
 - `tests/cli/cases/*`: one directory per command line, with its input files
   and the expected output, errors, exit status and files written.
   `UPDATE=1 sh tests/run_cli.sh ./unboundtool` rewrites the expected files;

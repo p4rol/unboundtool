@@ -13,13 +13,19 @@ backups. The manual, `unboundtool(1)`, gives every option and rule.
 
 These pictures show unboundtool on a made-up home network. `hosts` lists
 the records, and `check` finds one problem and three notes. `fix -n` shows
-the reverse record that `fix` would add.
+the reverse record that `fix` would add. `add` asks for a new host, shows
+where its records go, and asks before it saves. `import -n` shows what a
+list of hosts would change, and changes nothing.
 
 ![unboundtool hosts lists the records of the network](docs/screenshots/hosts.svg)
 
 ![unboundtool check finds one problem and three notes](docs/screenshots/check.svg)
 
 ![unboundtool fix -n shows the reverse record it would add](docs/screenshots/fix.svg)
+
+![unboundtool add asks for a new host and adds it](docs/screenshots/add.svg)
+
+![unboundtool import -n shows what a list of hosts would change](docs/screenshots/import.svg)
 
 ## Commands
 

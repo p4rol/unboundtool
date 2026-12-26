@@ -18,7 +18,11 @@
 # docs/screenshots/unbound.conf, in a directory of its own, and draws
 # the command and its output with tools/term_svg.awk.  Nothing comes from
 # the machine it runs on: the prompt is "$", and the file is named by a
-# relative path.  The commands only read the file.
+# relative path.  Each picture starts from a fresh copy of the file; add
+# changes only that copy.  Answers come from docs/screenshots/add.answers,
+# and the program shows them after its questions.  The time in a backup
+# name is set to one fixed time, so the same program draws the same
+# pictures.
 #
 #   sh tools/screenshots.sh path/to/unboundtool OUTDIR
 #
@@ -38,20 +42,28 @@ out=$(cd "$2" && pwd) || exit 1
 
 work=$(mktemp -d "${TMPDIR:-/tmp}/unboundtool-shots.XXXXXXXX") || exit 1
 trap 'rm -rf "$work"' EXIT
-cp "$top/docs/screenshots/unbound.conf" "$work/unbound.conf" || exit 1
 
-# shot NAME TITLE ARGS...: the picture of "unboundtool ARGS".
+# shot NAME TITLE INPUT ARGS...: the picture of "unboundtool ARGS", with
+# INPUT as its standard input.
 shot() {
-	name=$1 title=$2
-	shift 2
+	name=$1 title=$2 input=$3
+	shift 3
+	rm -rf "$work/run" && mkdir "$work/run" &&
+	cp "$top/docs/screenshots/unbound.conf" \
+	    "$top/docs/screenshots/hosts.txt" "$work/run/" || exit 1
 	{
 		echo "\$ unboundtool $*"
-		(cd "$work" && "$prog" "$@" </dev/null 2>&1)
-	} | awk -v title="$title" -f "$top/tools/term_svg.awk" \
+		(cd "$work/run" && "$prog" "$@" <"$input" 2>&1)
+	} | sed -E 's/\.[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{6}(-[0-9])?\.bak/.2026-12-26-090000.bak/g' |
+	    awk -v title="$title" -f "$top/tools/term_svg.awk" \
 	    >"$out/$name.svg.new" &&
 	mv "$out/$name.svg.new" "$out/$name.svg"
 }
 
-shot hosts "unboundtool hosts" hosts -f unbound.conf
-shot check "unboundtool check" check -f unbound.conf
-shot fix "unboundtool fix -n" fix -n -f unbound.conf
+none=/dev/null
+shot hosts "unboundtool hosts" $none hosts -f unbound.conf
+shot check "unboundtool check" $none check -f unbound.conf
+shot fix "unboundtool fix -n" $none fix -n -f unbound.conf
+shot add "unboundtool add" "$top/docs/screenshots/add.answers" \
+    add -f unbound.conf
+shot import "unboundtool import -n" $none import -n -f unbound.conf hosts.txt

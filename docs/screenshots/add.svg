@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="687" height="420" viewBox="0 0 687 420" role="img" aria-label="unboundtool add">
+<title>unboundtool add</title>
+<rect width="687" height="420" rx="8" fill="#1e1e1e"/>
+<rect width="687" height="32" rx="8" fill="#323232"/>
+<rect y="24" width="687" height="8" fill="#323232"/>
+<circle cx="20" cy="16" r="6" fill="#ff5f57"/>
+<circle cx="40" cy="16" r="6" fill="#febc2e"/>
+<circle cx="60" cy="16" r="6" fill="#28c840"/>
+<text x="343" y="21" fill="#a0a0a0" font-family="sans-serif" font-size="13" text-anchor="middle">unboundtool add</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#d4d4d4" xml:space="preserve">
+<text x="16" y="62"><tspan fill="#5fd75f">$</tspan> <tspan fill="#ffffff" font-weight="bold">unboundtool add -f unbound.conf</tspan></text>
+<text x="16" y="82">Host name (in home.arpa): laptop</text>
+<text x="16" y="102">IP address: 192.168.10.20</text>
+<text x="16" y="122">TTL in seconds (- for none: unbound then uses 3600) [10800]: </text>
+<text x="16" y="142">Also add the reverse record (local-data-ptr)? [Y/n]: </text>
+<text x="16" y="182">It goes in local-zone home.arpa (line 6), after camera.home.arpa (line 13):</text>
+<text x="16" y="222">    14  local-data: &quot;laptop.home.arpa 10800 A 192.168.10.20&quot;</text>
+<text x="16" y="242">    15  local-data-ptr: &quot;192.168.10.20 10800 laptop.home.arpa&quot;</text>
+<text x="16" y="282">Add them to unbound.conf? [y/N]: y</text>
+<text x="16" y="322">Added laptop.home.arpa (192.168.10.20) and its reverse record to unbound.conf.</text>
+<text x="16" y="342">The previous version is unbound.conf.2026-12-26-090000.bak.</text>
+<text x="16" y="382">unbound reads /var/unbound/etc/unbound.conf, not unbound.conf,</text>
+<text x="16" y="402">so it was not reloaded.</text>
+</g>
+</svg>
