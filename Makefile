@@ -126,6 +126,7 @@ test: $(PROG) $(TESTS) $(REPLAYERS)
 	sh tests/test_unveil.sh ./$(PROG)
 	sh tests/test_signal.sh
 	sh tests/test_fish.sh ./$(PROG)
+	sh tests/test_screenshots.sh ./$(PROG)
 	sh tests/test_docs.sh
 	sh tests/test_style.sh
 	sh tests/test_licence.sh .
@@ -160,7 +161,11 @@ install: $(PROG)
 	install -m 444 unboundtool.1 $(DESTDIR)$(MANDIR)/man1/unboundtool.1
 	install -m 444 unboundtool.fish $(DESTDIR)$(FISHDIR)/unboundtool.fish
 
+# The README's pictures, drawn from the program's own output.
+screenshots: $(PROG)
+	sh tools/screenshots.sh ./$(PROG) docs/screenshots
+
 clean:
 	rm -f $(PROG) $(TESTS) $(REPLAYERS) $(FUZZERS)
 
-.PHONY: all test fuzz keywords lint-man install clean
+.PHONY: all test fuzz keywords lint-man install screenshots clean

@@ -63,6 +63,10 @@ Every bug fix comes with a test that fails without it.
   tabs at every 8th column, as style(9) asks.
 - `tests/test_licence.sh`: each C file, script, the fish completions,
   the manual and the makefile start with the notice in `LICENSE`.
+- `tests/test_screenshots.sh`: the pictures in `docs/screenshots` match
+  what the program prints now. `make screenshots` draws them again, with
+  `tools/screenshots.sh` and `tools/term_svg.awk`, from the made-up
+  `docs/screenshots/unbound.conf`; look at them before committing.
 - `tests/cli/cases/*`: one directory per command line, with its input files
   and the expected output, errors, exit status and files written.
   `UPDATE=1 sh tests/run_cli.sh ./unboundtool` rewrites the expected files;

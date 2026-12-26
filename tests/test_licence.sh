@@ -17,7 +17,7 @@
 # Every source file starts with the notice in LICENSE: C sources and
 # headers, shell and awk scripts, the fish completions, the manual and
 # the Makefile. LICENSE covers the Markdown files, the fuzz dictionaries
-# and corpora, and the inputs of the CLI cases.
+# and corpora, the inputs of the CLI cases and the screenshots.
 #
 #   sh tests/test_licence.sh [DIRECTORY]
 set -u

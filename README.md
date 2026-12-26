@@ -9,6 +9,18 @@ A command that changes the file keeps the old one as
 `unbound.conf.YYYY-MM-DD-HHMMSS.bak`. unboundtool never deletes these
 backups. The manual, `unboundtool(1)`, gives every option and rule.
 
+## Screenshots
+
+These pictures show unboundtool on a made-up home network. `hosts` lists
+the records, and `check` finds one problem and three notes. `fix -n` shows
+the reverse record that `fix` would add.
+
+![unboundtool hosts lists the records of the network](docs/screenshots/hosts.svg)
+
+![unboundtool check finds one problem and three notes](docs/screenshots/check.svg)
+
+![unboundtool fix -n shows the reverse record it would add](docs/screenshots/fix.svg)
+
 ## Commands
 
 | Command  | What it does                                                               | Changes the file |
